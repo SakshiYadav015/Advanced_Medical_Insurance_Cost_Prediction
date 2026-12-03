@@ -1,0 +1,38 @@
+
+# Data Manipulation
+pandas
+numpy
+
+# Data Visualization
+matplotlib
+seaborn
+plotly
+
+# Statistical Analysis
+scipy
+statsmodels
+
+# Machine Learning
+scikit-learn
+
+# Advanced Machine Learning
+xgboost
+lightgbm
+catboost
+
+# Model Explainability
+shap
+
+# Jupyter Environment
+jupyter
+notebook
+ipykernel
+
+# Model Saving
+joblib
+
+# Web Application
+streamlit
+
+# Utilities
+openpyxl

@@ -1,0 +1,36 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Logs
+logs/
+*.log
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# IDE files
+.vscode/
+
+# Local prediction history
+data/processed/prediction_history.csv
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local backup
+app/app_backup.py
+
+# Dataset files - download separately from Kaggle
+data/raw/*.csv
+data/processed/medical_insurance_cleaned.csv
