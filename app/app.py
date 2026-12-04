@@ -162,8 +162,8 @@ if page == "Dashboard":
     col1, col2, col3, col4 = st.columns(4)
 
     col1.metric("ML Model", "Gradient Boosting")
-    col2.metric("MAE", "$1,764.85")
-    col3.metric("RMSE", "$2,841.06")
+    col2.metric("MAE", "1,764.85")
+    col3.metric("RMSE", "2,841.06")
     col4.metric("R² Score", "0.18")
 
 
@@ -270,12 +270,12 @@ if page == "Dashboard":
 
             col2.metric(
                 "Average Predicted Cost",
-                f"${average_cost:,.2f}"
+                f"{average_cost:,.2f}"
             )
 
             col3.metric(
                 "Highest Predicted Cost",
-                f"${highest_cost:,.2f}"
+                f"{highest_cost:,.2f}"
             )
             st.download_button(
                 label="📥 Download Prediction History",
@@ -297,7 +297,7 @@ if page == "Dashboard":
 
             display_df = display_df.rename(columns={
                 "prediction_date": "Prediction Date",
-                "predicted_annual_cost": "Estimated Annual Cost ($)"
+                "predicted_annual_cost": "Estimated Annual Cost"
             })
 
             st.dataframe(
@@ -307,9 +307,9 @@ if page == "Dashboard":
                         "Prediction Date",
                         format="DD MMM YYYY, hh:mm A"
                     ),
-                    "Estimated Annual Cost ($)": st.column_config.NumberColumn(
-                        "Estimated Annual Cost ($)",
-                        format="$%.2f"
+                    "Estimated Annual Cost": st.column_config.NumberColumn(
+                        "Estimated Annual Cost",
+                        format="%.2f"
                     )
                 },
                 use_container_width=True,
@@ -338,7 +338,7 @@ if page == "Dashboard":
                 x="Prediction Number",
                 y="predicted_annual_cost",
                 x_label="Prediction Number",
-                y_label="Estimated Medical Cost ($)"
+                y_label="Estimated Medical Cost"
             )
 
             st.caption(
@@ -370,8 +370,8 @@ elif page == "About Model":
     to estimate annual medical insurance costs.
 
     **Model Performance**
-    - MAE: $1,764.85
-    - RMSE: $2,841.06
+    - MAE: 1,764.85
+    - RMSE: 2,841.06
     - R² Score: 0.18
 
     **Note:** The model currently has limited predictive accuracy.
