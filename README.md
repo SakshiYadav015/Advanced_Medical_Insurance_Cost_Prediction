@@ -73,6 +73,26 @@ This project explores how historical insurance data can be used to:
 - Automated unit testing
 - Git and GitHub version control
 
+## 🖥️ Application Screenshots
+
+### 1. Dashboard – Overview
+![Dashboard Overview](screenshots/01_dashboard_top.png)
+
+### 2. Dashboard – Analysis
+![Dashboard Analysis](screenshots/02_dashboard_analysis.png)
+
+### 3. Cost Prediction – Input Form
+![Prediction Form](screenshots/03_prediction_form_top.png)
+
+### 4. Cost Prediction – Remaining Form and Result
+![Prediction Result](screenshots/04_prediction_form_bottom.png)
+
+### 5. About Model
+![About Model](screenshots/05_about_model.png)
+
+
+
+
 ## 🧠 Machine Learning Workflow
 
 ```text
@@ -298,14 +318,14 @@ Development dependencies can be installed using:
 pip install -r requirements-dev.txt
 ```
 
-## 🔍 Future Improvements
+## 🔍 Further Improvements
 
 Potential areas for further development include:
 
-- Hyperparameter optimization
-- Improving predictive performance
-- Additional regression model comparisons
-- Cross-validation and robust evaluation
+- Further hyperparameter search and optimization strategies
+- Evaluation of additional regression algorithms
+- Improving predictive performance, especially for high-cost cases
+- More robust cross-validation and model evaluation
 - Advanced model explainability
 - Database integration for prediction history
 - User authentication and role management
