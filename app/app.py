@@ -3,6 +3,7 @@ import time
 import numpy as np
 import pandas as pd
 import streamlit as st
+import altair as alt
 
 import app_config
 from config import MODEL_PATH, HISTORY_PATH
@@ -200,11 +201,44 @@ if page == "Dashboard":
             by="Importance", ascending=False
         ).head(10)
 
-        st.bar_chart(
-            importance_df,
-            x="Feature",
-            y="Importance",
-            horizontal=True
+        feature_chart = alt.Chart(importance_df).mark_bar(
+            color="#1769AA",
+            cornerRadiusEnd=5
+        ).encode(
+            x=alt.X(
+                "Importance:Q",
+                title="Feature Importance",
+                axis=alt.Axis(
+                    labelColor="#18324B",
+                    titleColor="#123B63",
+                    gridColor="#E5EDF5"
+                )
+            ),
+            y=alt.Y(
+                "Feature:N",
+                sort="-x",
+                title="Features",
+                axis=alt.Axis(
+                    labelColor="#18324B",
+                    titleColor="#123B63"
+                )
+            ),
+            tooltip=["Feature", "Importance"]
+        ).properties(
+            height=350,
+            background="#FFFFFF"
+        ).configure_view(
+            stroke="#FFFFFF"
+        ).configure(
+            axis=alt.Axis(
+                labelFontSize=12,
+                titleFontSize=13
+            )
+        )
+
+        st.altair_chart(
+            feature_chart,
+            use_container_width=True
         )
 
     except Exception as e:
@@ -333,12 +367,51 @@ if page == "Dashboard":
                 1, len(trend_df) + 1
             )
 
-            st.line_chart(
-                trend_df,
-                x="Prediction Number",
-                y="predicted_annual_cost",
-                x_label="Prediction Number",
-                y_label="Estimated Medical Cost"
+            trend_chart = alt.Chart(trend_df).mark_line(
+                color="#1769AA",
+                point=alt.OverlayMarkDef(
+                    color="#1769AA",
+                    filled=True,
+                    size=65
+                )
+            ).encode(
+                x=alt.X(
+                    "Prediction Number:Q",
+                    title="Prediction Number",
+                    axis=alt.Axis(
+                        labelColor="#18324B",
+                        titleColor="#123B63",
+                        gridColor="#E5EDF5"
+                    )
+                ),
+                y=alt.Y(
+                    "predicted_annual_cost:Q",
+                    title="Estimated Medical Cost",
+                    axis=alt.Axis(
+                        labelColor="#18324B",
+                        titleColor="#123B63",
+                        gridColor="#E5EDF5"
+                    )
+                ),
+                tooltip=[
+                    "Prediction Number",
+                    "predicted_annual_cost"
+                ]
+            ).properties(
+                height=300,
+                background="#FFFFFF"
+            ).configure_view(
+                stroke="#FFFFFF"
+            ).configure(
+                axis=alt.Axis(
+                    labelFontSize=12,
+                    titleFontSize=13
+                )
+            )
+
+            st.altair_chart(
+                trend_chart,
+                use_container_width=True
             )
 
             st.caption(
